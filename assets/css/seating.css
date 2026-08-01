@@ -1,0 +1,112 @@
+/* Seat Map Styles */
+
+/* Seat Grid Container (Req 4.7, 20.1) */
+.seat-grid {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    /* Dynamic columns set via inline style: grid-template-columns */
+}
+
+/* Base Seat Block (Req 4.2) */
+.seat-block {
+    border: 2px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    border-radius: 5px;
+    min-height: 80px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Occupied Seat — blue color scheme (Req 4.5) */
+.seat-block.occupied {
+    background-color: #e3f2fd;
+    border-color: #2196f3;
+}
+
+/* Vacant Seat — gray color scheme (Req 4.6) */
+.seat-block.vacant {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+}
+
+/* Selected Seat — for JavaScript interaction */
+.seat-block.selected {
+    background-color: #fff3e0;
+    border-color: #ff9800;
+    box-shadow: 0 0 8px rgba(255, 152, 0, 0.5);
+}
+
+/* Seat Identifier */
+.seat-number {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* Student Info or "Vacant" Text */
+.seat-info {
+    font-size: 12px;
+    color: #555;
+}
+
+/* Printable Room Block (Req 9) */
+.printable-room {
+    page-break-after: always;
+    margin-bottom: 30px;
+}
+
+.room-header {
+    margin-bottom: 15px;
+}
+
+/* Responsive Design — mobile viewing (Req 20.6) */
+@media (max-width: 768px) {
+    .seat-grid {
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .seat-block {
+        min-height: 60px;
+        padding: 5px;
+    }
+
+    .seat-number {
+        font-size: 11px;
+    }
+
+    .seat-info {
+        font-size: 10px;
+    }
+}
+
+/* Print Styles */
+@media print {
+
+    .navbar,
+    .sidebar,
+    .sidebar-toggle,
+    .btn,
+    .form-actions,
+    .page-header .btn,
+    nav {
+        display: none !important;
+    }
+
+    .seat-grid {
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .seat-block {
+        min-height: 60px;
+        cursor: default;
+        transition: none;
+    }
+
+    .printable-room {
+        page-break-after: always;
+    }
+}

@@ -1,0 +1,253 @@
+/* ============================================================
+   Responsive Styles — Mobile First
+   ============================================================ */
+
+/* ── Navbar: hide desktop menu, show hamburger on mobile ── */
+@media (max-width: 768px) {
+    .navbar-menu {
+        display: none !important;
+    }
+
+    .mobile-menu-btn {
+        display: flex !important;
+    }
+
+    .sidebar-toggle-btn {
+        display: none !important;
+    }
+
+    .navbar-brand-link {
+        font-size: 1rem;
+    }
+
+    .navbar-inner {
+        padding: 0 1rem;
+    }
+}
+
+/* ── Tablet: shrink nav links ── */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .navbar-menu li a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.82rem;
+    }
+
+    .welcome-text {
+        display: none;
+    }
+}
+
+/* ── Dashboard layout: stack on mobile ── */
+@media (max-width: 1024px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .sidebar {
+        display: none;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 260px !important;
+        min-width: 260px !important;
+        height: calc(100vh - 60px);
+        z-index: 900;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .sidebar.mobile-open {
+        display: block !important;
+    }
+
+    /* Overlay behind sidebar on mobile */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        top: 60px;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 899;
+        backdrop-filter: blur(2px);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .main-content {
+        padding: 1.25rem 1rem;
+    }
+}
+
+/* ── Main content padding ── */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ── Tables: horizontal scroll on small screens ── */
+@media (max-width: 768px) {
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table th,
+    table td {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+}
+
+/* ── Cards / stats grid ── */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.75rem;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ── Buttons: touch-friendly ── */
+@media (max-width: 768px) {
+    .btn {
+        min-height: 42px;
+    }
+
+    .btn-sm {
+        min-height: 34px;
+    }
+}
+
+/* ── Seat grid: smaller seats on mobile ── */
+@media (max-width: 600px) {
+    .seat-grid {
+        gap: 4px !important;
+    }
+
+    .seat-block {
+        min-width: 52px !important;
+        min-height: 52px !important;
+        font-size: 0.7rem !important;
+        padding: 4px !important;
+    }
+}
+
+/* ── Utility ── */
+.hide-mobile {
+    display: block;
+}
+
+.show-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none !important;
+    }
+
+    .show-mobile {
+        display: block !important;
+    }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* ── Print ── */
+@media print {
+
+    .navbar,
+    .sidebar,
+    .sidebar-toggle-btn,
+    .mobile-menu-btn,
+    .btn,
+    .form-actions {
+        display: none !important;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 0;
+    }
+}
+
+/* ── Accessibility ── */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
