@@ -1,0 +1,57 @@
+# Ignore uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Ignore exported files
+exports/*
+!exports/.gitkeep
+
+# Ignore temporary files
+uploads/temp/*
+
+# Ignore config files with sensitive data
+config/database.php
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore logs
+*.log
+
+# Ignore vendor directory (if using Composer)
+vendor/
+
+# Ignore local PHPUnit tooling and generated test cache
+phpunit.phar
+.phpunit.result.cache
+
+# Ignore node modules (if using npm)
+node_modules/
+
+# Ignore Kiro workspace files
+.kiro/
+
+# Ignore markdown documentation files (except README)
+GIT_SETUP_GUIDE.md
+MICROSERVICES_ARCHITECTURE.md
+PROJECT_STRUCTURE.md
+UI_ENHANCEMENTS.md
+WORKFLOW_GUIDE.md
+XAMPP_SETUP_ONLY.md
+READ_ME_FIRST.md
+FILE_DOCUMENTATION.md
+HOW_I_BUILT_THIS.md
+SECURITY.md
+
+# Ignore batch/script files for local setup
+*.bat
+
+# Ignore XAMPP-specific setup files
+XAMPP_SETUP_ONLY.md
